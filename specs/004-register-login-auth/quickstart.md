@@ -82,3 +82,8 @@ This guide validates the registration and login feature end-to-end, including ch
 - Registration auto-login and redirect behavior is confirmed.
 - Theme consistency and responsive usability expectations are met.
 
+## 6. Validation Record
+
+- 2026-06-13: `backend` ran `go test ./...` successfully (contract + integration tests passed).
+- 2026-06-13: `frontend` ran `npm run lint`, `npm run typecheck`, `npm run test` successfully (all integration tests passed).
+

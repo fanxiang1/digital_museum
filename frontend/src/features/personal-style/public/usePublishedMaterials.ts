@@ -7,6 +7,10 @@ export type PublishedMaterial = {
   title: string;
   description?: string;
   displayOrder: number;
+  previewUrl?: string;
+  textBody?: string;
+  publishedAt?: string;
+  updatedAt?: string;
 };
 
 export async function fetchPublishedMaterials(siteId: string): Promise<PublishedMaterial[]> {
@@ -18,7 +22,7 @@ export function toPublicListState(items: PublishedMaterial[], viewerRole: Viewer
   if (items.length === 0) {
     return {
       kind: "empty",
-      message: "No published materials yet.",
+      message: "当前尚未发布任何个人风采内容。",
       ownerAction: viewerRole === "owner" ? "go-create-personal-style" : "none",
     };
   }

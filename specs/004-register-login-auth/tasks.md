@@ -18,10 +18,10 @@
 
 **Purpose**: Prepare repo and feature scaffolding for auth implementation.
 
-- [ ] T001 Create and switch to feature branch `004-register-login-auth` from repository root `./`
-- [ ] T002 Add auth-related environment placeholders in `backend/.env.example`
-- [ ] T003 Create frontend auth feature barrel and directory scaffold in `frontend/src/features/auth/index.ts`
-- [ ] T004 [P] Add auth contract reference note in `specs/004-register-login-auth/quickstart.md`
+- [X] T001 Create and switch to feature branch `004-register-login-auth` from repository root `./`
+- [X] T002 Add auth-related environment placeholders in `backend/.env.example`
+- [X] T003 Create frontend auth feature barrel and directory scaffold in `frontend/src/features/auth/index.ts`
+- [X] T004 [P] Add auth contract reference note in `specs/004-register-login-auth/quickstart.md`
 
 ---
 
@@ -31,16 +31,16 @@
 
 **⚠️ CRITICAL**: Complete this phase before starting user-story phases.
 
-- [ ] T005 Create auth schema migration for accounts, contact bindings, and sessions in `backend/internal/repository/migrations/002_init_auth.sql`
-- [ ] T006 [P] Define auth domain entities in `backend/internal/domain/auth/entities.go`
-- [ ] T007 [P] Define auth repository interfaces in `backend/internal/domain/auth/repository.go`
-- [ ] T008 Implement MySQL auth repository for account/contact/session persistence in `backend/internal/repository/mysql_auth_repository.go`
-- [ ] T009 [P] Implement Redis verification challenge store in `backend/internal/repository/redis_auth_challenge_store.go`
-- [ ] T010 [P] Implement Redis password lockout store in `backend/internal/repository/redis_auth_lockout_store.go`
-- [ ] T011 Implement shared auth service orchestration and dependency wiring in `backend/internal/service/auth/auth_service.go`
-- [ ] T012 Add auth HTTP handler entry and route mounting in `backend/internal/transport/http/handlers/auth_handler.go` and `backend/internal/transport/http/router.go`
-- [ ] T013 [P] Add frontend auth API client wrappers in `frontend/src/services/authApi.ts`
-- [ ] T014 [P] Add frontend auth session bootstrap hook in `frontend/src/features/auth/useAuthSession.ts`
+- [X] T005 Create auth schema migration for accounts, contact bindings, and sessions in `backend/internal/repository/migrations/002_init_auth.sql`
+- [X] T006 [P] Define auth domain entities in `backend/internal/domain/auth/entities.go`
+- [X] T007 [P] Define auth repository interfaces in `backend/internal/domain/auth/repository.go`
+- [X] T008 Implement MySQL auth repository for account/contact/session persistence in `backend/internal/repository/mysql_auth_repository.go`
+- [X] T009 [P] Implement Redis verification challenge store in `backend/internal/repository/redis_auth_challenge_store.go`
+- [X] T010 [P] Implement Redis password lockout store in `backend/internal/repository/redis_auth_lockout_store.go`
+- [X] T011 Implement shared auth service orchestration and dependency wiring in `backend/internal/service/auth/auth_service.go`
+- [X] T012 Add auth HTTP handler entry and route mounting in `backend/internal/transport/http/handlers/auth_handler.go` and `backend/internal/transport/http/router.go`
+- [X] T013 [P] Add frontend auth API client wrappers in `frontend/src/services/authApi.ts`
+- [X] T014 [P] Add frontend auth session bootstrap hook in `frontend/src/features/auth/useAuthSession.ts`
 
 **Checkpoint**: Foundation complete; user-story execution can begin.
 
@@ -54,18 +54,18 @@
 
 ### Tests for User Story 1
 
-- [ ] T015 [P] [US1] Add backend contract test for verified registration flow in `backend/tests/contract/auth_register_test.go`
-- [ ] T016 [P] [US1] Add frontend integration test for registration success/error paths in `frontend/tests/integration/authRegistrationFlow.test.ts`
+- [X] T015 [P] [US1] Add backend contract test for verified registration flow in `backend/tests/contract/auth_register_test.go`
+- [X] T016 [P] [US1] Add frontend integration test for registration success/error paths in `frontend/tests/integration/authRegistrationFlow.test.ts`
 
 ### Implementation for User Story 1
 
-- [ ] T017 [P] [US1] Implement registration challenge issuance and verification rules (purpose=register) in `backend/internal/service/auth/auth_challenge_service.go`
-- [ ] T018 [US1] Implement register service for username/password + verified contact creation in `backend/internal/service/auth/register_service.go`
-- [ ] T019 [US1] Implement register HTTP endpoint and response mapping in `backend/internal/transport/http/handlers/auth_handler_register.go`
-- [ ] T020 [P] [US1] Build registration page and form layout in `frontend/src/features/auth/RegisterPage.tsx`
-- [ ] T021 [US1] Implement registration submit actions and auto-login redirect behavior in `frontend/src/features/auth/registerActions.ts`
-- [ ] T022 [US1] Wire registration route rendering and navigation entry in `frontend/src/main.tsx`
-- [ ] T023 [US1] Implement uniqueness and verification error state rendering in `frontend/src/features/auth/RegisterPage.tsx`
+- [X] T017 [P] [US1] Implement registration challenge issuance and verification rules (purpose=register) in `backend/internal/service/auth/auth_challenge_service.go`
+- [X] T018 [US1] Implement register service for username/password + verified contact creation in `backend/internal/service/auth/register_service.go`
+- [X] T019 [US1] Implement register HTTP endpoint and response mapping in `backend/internal/transport/http/handlers/auth_handler_register.go`
+- [X] T020 [P] [US1] Build registration page and form layout in `frontend/src/features/auth/RegisterPage.tsx`
+- [X] T021 [US1] Implement registration submit actions and auto-login redirect behavior in `frontend/src/features/auth/registerActions.ts`
+- [X] T022 [US1] Wire registration route rendering and navigation entry in `frontend/src/main.tsx`
+- [X] T023 [US1] Implement uniqueness and verification error state rendering in `frontend/src/features/auth/RegisterPage.tsx`
 
 **Checkpoint**: US1 is independently functional and testable (MVP scope).
 
@@ -79,17 +79,17 @@
 
 ### Tests for User Story 2
 
-- [ ] T024 [P] [US2] Add backend contract test for password login and lockout behavior in `backend/tests/contract/auth_login_password_test.go`
-- [ ] T025 [P] [US2] Add frontend integration test for default password login mode in `frontend/tests/integration/authPasswordLogin.test.ts`
+- [X] T024 [P] [US2] Add backend contract test for password login and lockout behavior in `backend/tests/contract/auth_login_password_test.go`
+- [X] T025 [P] [US2] Add frontend integration test for default password login mode in `frontend/tests/integration/authPasswordLogin.test.ts`
 
 ### Implementation for User Story 2
 
-- [ ] T026 [US2] Implement password login service with failed-attempt threshold logic in `backend/internal/service/auth/password_login_service.go`
-- [ ] T027 [US2] Enforce and reset lockout state through Redis lock store integration in `backend/internal/repository/redis_auth_lockout_store.go`
-- [ ] T028 [US2] Implement username+password login endpoint with lockout error contract in `backend/internal/transport/http/handlers/auth_handler_login_password.go`
-- [ ] T029 [P] [US2] Build login page default mode UI in `frontend/src/features/auth/LoginPage.tsx`
-- [ ] T030 [US2] Implement lockout remaining-time messaging component in `frontend/src/features/auth/components/LockoutNotice.tsx`
-- [ ] T031 [US2] Implement post-login redirect helper for authenticated home navigation in `frontend/src/features/auth/usePostAuthRedirect.ts`
+- [X] T026 [US2] Implement password login service with failed-attempt threshold logic in `backend/internal/service/auth/password_login_service.go`
+- [X] T027 [US2] Enforce and reset lockout state through Redis lock store integration in `backend/internal/repository/redis_auth_lockout_store.go`
+- [X] T028 [US2] Implement username+password login endpoint with lockout error contract in `backend/internal/transport/http/handlers/auth_handler_login_password.go`
+- [X] T029 [P] [US2] Build login page default mode UI in `frontend/src/features/auth/LoginPage.tsx`
+- [X] T030 [US2] Implement lockout remaining-time messaging component in `frontend/src/features/auth/components/LockoutNotice.tsx`
+- [X] T031 [US2] Implement post-login redirect helper for authenticated home navigation in `frontend/src/features/auth/usePostAuthRedirect.ts`
 
 **Checkpoint**: US2 works independently on top of account data and passes lockout acceptance criteria.
 
@@ -103,18 +103,18 @@
 
 ### Tests for User Story 3
 
-- [ ] T032 [P] [US3] Add backend contract test for code send + code login endpoints in `backend/tests/contract/auth_login_code_test.go`
-- [ ] T033 [P] [US3] Add frontend integration test for code-login switching and themed rendering in `frontend/tests/integration/authCodeLoginTheme.test.ts`
+- [X] T032 [P] [US3] Add backend contract test for code send + code login endpoints in `backend/tests/contract/auth_login_code_test.go`
+- [X] T033 [P] [US3] Add frontend integration test for code-login switching and themed rendering in `frontend/tests/integration/authCodeLoginTheme.test.ts`
 
 ### Implementation for User Story 3
 
-- [ ] T034 [US3] Implement OTP send endpoint with 5-minute TTL and 60-second resend cooldown in `backend/internal/transport/http/handlers/auth_handler_send_code.go`
-- [ ] T035 [US3] Implement email/mobile OTP login endpoint and challenge validation in `backend/internal/transport/http/handlers/auth_handler_login_code.go`
-- [ ] T036 [P] [US3] Implement login-method switcher (password/email code/mobile code) in `frontend/src/features/auth/components/LoginMethodSwitcher.tsx`
-- [ ] T037 [US3] Implement code-login request/submit actions in `frontend/src/features/auth/codeLoginActions.ts`
-- [ ] T038 [P] [US3] Add digital museum themed auth styles in `frontend/src/features/auth/auth.css`
-- [ ] T039 [US3] Implement responsive and accessible auth layout wrapper in `frontend/src/features/auth/AuthLayout.tsx`
-- [ ] T040 [US3] Integrate themed auth pages with personal style entry flow in `frontend/src/pages/PersonalStylePage.tsx`
+- [X] T034 [US3] Implement OTP send endpoint with 5-minute TTL and 60-second resend cooldown in `backend/internal/transport/http/handlers/auth_handler_send_code.go`
+- [X] T035 [US3] Implement email/mobile OTP login endpoint and challenge validation in `backend/internal/transport/http/handlers/auth_handler_login_code.go`
+- [X] T036 [P] [US3] Implement login-method switcher (password/email code/mobile code) in `frontend/src/features/auth/components/LoginMethodSwitcher.tsx`
+- [X] T037 [US3] Implement code-login request/submit actions in `frontend/src/features/auth/codeLoginActions.ts`
+- [X] T038 [P] [US3] Add digital museum themed auth styles in `frontend/src/features/auth/auth.css`
+- [X] T039 [US3] Implement responsive and accessible auth layout wrapper in `frontend/src/features/auth/AuthLayout.tsx`
+- [X] T040 [US3] Integrate themed auth pages with personal style entry flow in `frontend/src/pages/PersonalStylePage.tsx`
 
 **Checkpoint**: US3 is independently testable and satisfies OTP + UI theme/responsive acceptance scenarios.
 
@@ -124,11 +124,11 @@
 
 **Purpose**: Final hardening, consistency, and full validation.
 
-- [ ] T041 [P] Add input normalization utility for username/email/mobile in `backend/internal/service/auth/input_normalizer.go`
-- [ ] T042 [P] Add backend integration tests for session bootstrap semantics in `backend/tests/integration/auth_session_bootstrap_test.go`
-- [ ] T043 [P] Add frontend integration test for authenticated session bootstrap behavior in `frontend/tests/integration/authSessionBootstrap.test.ts`
-- [ ] T044 Align API error mapping and shared auth response helpers in `backend/internal/transport/http/handlers/auth_handler.go`
-- [ ] T045 Run full validation commands and record outcomes in `specs/004-register-login-auth/quickstart.md`
+- [X] T041 [P] Add input normalization utility for username/email/mobile in `backend/internal/service/auth/input_normalizer.go`
+- [X] T042 [P] Add backend integration tests for session bootstrap semantics in `backend/tests/integration/auth_session_bootstrap_test.go`
+- [X] T043 [P] Add frontend integration test for authenticated session bootstrap behavior in `frontend/tests/integration/authSessionBootstrap.test.ts`
+- [X] T044 Align API error mapping and shared auth response helpers in `backend/internal/transport/http/handlers/auth_handler.go`
+- [X] T045 Run full validation commands and record outcomes in `specs/004-register-login-auth/quickstart.md`
 
 ---
 

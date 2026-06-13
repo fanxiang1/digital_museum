@@ -17,10 +17,40 @@ export function renderNavigation(input: NavigationRenderInput): string {
   return `nav:${landmark}:${tabSummary}`;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export function renderNavigationHtml(input: NavigationRenderInput): string {
+  const tabs = getEnabledTabs(input.tabs);
+  const attrs = getA11yAttributes(input);
+  const navClass =
+    input.variant === "desktop-left-rail"
+      ? "personal-style__nav"
+      : "personal-style__nav personal-style__nav--top-entry";
+
+  const tabHtml = tabs
+    .map((tab) => {
+      const isActive = tab.id === input.activeTabId;
+      const className = isActive ? "personal-style__tab personal-style__tab--active" : "personal-style__tab";
+      return `<a href="#" class="${className}" role="tab" aria-selected="${String(
+        isActive
+      )}" data-tab-id="${escapeHtml(tab.id)}">${escapeHtml(tab.label)}</a>`;
+    })
+    .join("");
+
+  return `<nav class="${navClass}" role="${attrs.role}" aria-label="${attrs["aria-label"]}" data-variant="${attrs["data-variant"]}" data-active-tab="${attrs["data-active-tab"]}">${tabHtml}</nav>`;
+}
+
 export function getA11yAttributes(input: NavigationRenderInput): Record<string, string> {
   return {
     role: "navigation",
-    "aria-label": "Profile navigation",
+    "aria-label": "拾光导航",
     "data-variant": input.variant,
     "data-active-tab": input.activeTabId,
   };
