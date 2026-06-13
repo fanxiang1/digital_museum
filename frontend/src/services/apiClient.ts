@@ -17,7 +17,18 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   });
 
   if (!response.ok) {
-    throw new Error(`api error: ${response.status}`);
+    let errorMessage = `api error: ${response.status}`;
+    try {
+      const payload = (await response.json()) as { code?: string; message?: string };
+      if (payload.message) {
+        errorMessage = payload.message;
+      } else if (payload.code) {
+        errorMessage = payload.code;
+      }
+    } catch {
+      // keep fallback message
+    }
+    throw new Error(errorMessage);
   }
   return (await response.json()) as T;
 }

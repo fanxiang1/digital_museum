@@ -1,6 +1,8 @@
 import { PersonalStylePage } from "./pages/PersonalStylePage";
 import { renderLoginPage } from "./features/auth/LoginPage";
 import { renderRegisterPage } from "./features/auth/RegisterPage";
+import { initLoginPage, initRegisterPage } from "./features/auth/initAuthPage";
+import "./styles/theme.css";
 import "./features/personal-style/public/personalStyle.css";
 import "./features/auth/auth.css";
 
@@ -390,9 +392,16 @@ export async function AppRoot() {
     content = await PersonalStylePage();
   }
   app.innerHTML = content;
-  if (route !== "register" && route !== "login") {
+  if (route === "register") {
+    initRegisterPage(app);
+  } else if (route === "login") {
+    initLoginPage(app);
+  } else {
     setupPersonalStyleFilters(app);
   }
 }
 
 void AppRoot();
+window.addEventListener("hashchange", () => {
+  void AppRoot();
+});
