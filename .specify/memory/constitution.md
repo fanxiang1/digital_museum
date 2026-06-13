@@ -1,9 +1,8 @@
 <!--
 Sync Impact Report
-- Version change: 1.0.0 -> 1.1.0
+- Version change: 1.1.0 -> 1.2.0
 - Modified principles:
-  - V. Simplicity and Traceability -> V. Simplicity and Traceability
-  - Added VI. Branch-Based Delivery Discipline
+  - Added VII. Chinese-First User Experience
 - Added sections:
   - None
 - Removed sections:
@@ -61,10 +60,19 @@ occur through reviewed pull requests that pass required checks. Rationale: branc
 isolation reduces integration risk, preserves reviewability, and prevents accidental
 production-impacting changes.
 
+### VII. Chinese-First User Experience
+All user-facing website content MUST default to Simplified Chinese, including
+navigation labels, headings, buttons, forms, validation messages, and key content
+copy. Introducing non-Chinese user-facing text requires explicit product justification
+in the corresponding spec or issue, plus a fallback Chinese copy path before release.
+Rationale: a Chinese-first UX keeps language consistency and aligns the site with its
+target audience expectations.
+
 ## Technology Baseline
 
 - Backend runtime MUST be Go 1.23.
 - Frontend stack MUST be React 18+ with TypeScript.
+- User-facing website language MUST default to Simplified Chinese.
 - Any proposal to add a second backend or frontend framework requires a constitution
   amendment and migration plan before implementation.
 
@@ -73,6 +81,7 @@ production-impacting changes.
 - Work MUST be performed on a freshly created branch per requirement/change request.
 - Direct local commits and direct remote pushes to `main`/`master` are disallowed.
 - Planning artifacts MUST state backend/frontend impact and identify affected contracts.
+- Planning artifacts MUST state how user-facing copy is delivered in Simplified Chinese.
 - Tasks MUST be grouped so backend and frontend work can be independently validated.
 - Reviews MUST verify compliance with this constitution, not only feature correctness.
 
@@ -90,4 +99,4 @@ that work originated from a dedicated feature branch and that protected branches
 not directly committed. Non-compliant work MUST be corrected before merge or
 documented with approved exception notes.
 
-**Version**: 1.1.0 | **Ratified**: 2026-06-13 | **Last Amended**: 2026-06-13
+**Version**: 1.2.0 | **Ratified**: 2026-06-13 | **Last Amended**: 2026-06-13

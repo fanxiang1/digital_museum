@@ -1,6 +1,9 @@
 package repository
 
-import "digital_museum/backend/internal/domain/showcase"
+import (
+	"digital_museum/backend/internal/domain/showcase"
+	"time"
+)
 
 type PublicShowcaseItem struct {
 	ID           string                `json:"id"`
@@ -10,6 +13,8 @@ type PublicShowcaseItem struct {
 	DisplayOrder int                   `json:"displayOrder"`
 	PreviewURL   string                `json:"previewUrl"`
 	TextBody     string                `json:"textBody"`
+	PublishedAt  *time.Time            `json:"publishedAt,omitempty"`
+	UpdatedAt    *time.Time            `json:"updatedAt,omitempty"`
 }
 
 func BuildPublicShowcaseItems(items []showcase.ShowcaseMaterial) []PublicShowcaseItem {
@@ -19,6 +24,7 @@ func BuildPublicShowcaseItems(items []showcase.ShowcaseMaterial) []PublicShowcas
 		if item.MediaAssetID != "" {
 			previewURL = "/preview/" + item.MediaAssetID
 		}
+		updatedAt := item.UpdatedAt
 		payload = append(payload, PublicShowcaseItem{
 			ID:           item.ID,
 			MaterialType: item.MaterialType,
@@ -27,6 +33,8 @@ func BuildPublicShowcaseItems(items []showcase.ShowcaseMaterial) []PublicShowcas
 			DisplayOrder: item.DisplayOrder,
 			PreviewURL:   previewURL,
 			TextBody:     item.TextBody,
+			PublishedAt:  item.PublishedAt,
+			UpdatedAt:    &updatedAt,
 		})
 	}
 	return payload

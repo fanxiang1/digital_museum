@@ -11,7 +11,7 @@ describe("personal style accessibility", () => {
     });
 
     expect(attrs.role).toBe("navigation");
-    expect(attrs["aria-label"]).toBe("Profile navigation");
+    expect(attrs["aria-label"]).toBe("拾光导航");
   });
 
   test("supports keyboard traversal helper", () => {

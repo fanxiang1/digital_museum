@@ -55,6 +55,7 @@ description: "Task list template for feature implementation"
 - [ ] T002 Create project structure per implementation plan
 - [ ] T003 Initialize [language] project with [framework] dependencies
 - [ ] T004 [P] Configure linting and formatting tools
+- [ ] T005 Define Simplified Chinese default copy and glossary baseline for user-facing text
 
 ---
 
@@ -66,12 +67,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T005 Setup database schema and migrations framework
-- [ ] T006 [P] Implement authentication/authorization framework
-- [ ] T007 [P] Setup API routing and middleware structure
-- [ ] T008 Create base models/entities that all stories depend on
-- [ ] T009 Configure error handling and logging infrastructure
-- [ ] T010 Setup environment configuration management
+- [ ] T006 Setup database schema and migrations framework
+- [ ] T007 [P] Implement authentication/authorization framework
+- [ ] T008 [P] Setup API routing and middleware structure
+- [ ] T009 Create base models/entities that all stories depend on
+- [ ] T010 Configure error handling and logging infrastructure
+- [ ] T011 Setup environment configuration management
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -87,17 +88,18 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T011 [P] [US1] Backend contract test for [endpoint] in backend/tests/contract/[name]_test.go
-- [ ] T012 [P] [US1] Frontend integration test for [user journey] in frontend/tests/integration/[name].test.tsx
+- [ ] T012 [P] [US1] Backend contract test for [endpoint] in backend/tests/contract/[name]_test.go
+- [ ] T013 [P] [US1] Frontend integration test for [user journey] in frontend/tests/integration/[name].test.tsx
 
 ### Implementation for User Story 1
 
-- [ ] T013 [P] [US1] Create backend [Entity1] model in backend/src/models/[entity1].go
-- [ ] T014 [P] [US1] Create frontend [Entity2] model/type in frontend/src/types/[entity2].ts
-- [ ] T015 [US1] Implement backend [Service] in backend/src/services/[service].go (depends on T013)
-- [ ] T016 [US1] Implement frontend [endpoint/feature] in frontend/src/[location]/[file].tsx
-- [ ] T017 [US1] Add validation and error handling
-- [ ] T018 [US1] Add logging for user story 1 operations
+- [ ] T014 [P] [US1] Create backend [Entity1] model in backend/src/models/[entity1].go
+- [ ] T015 [P] [US1] Create frontend [Entity2] model/type in frontend/src/types/[entity2].ts
+- [ ] T016 [US1] Implement backend [Service] in backend/src/services/[service].go (depends on T014)
+- [ ] T017 [US1] Implement frontend [endpoint/feature] in frontend/src/[location]/[file].tsx
+- [ ] T018 [US1] Add validation and error handling
+- [ ] T019 [US1] Add logging for user story 1 operations
+- [ ] T020 [US1] Ensure all new user-facing copy is Simplified Chinese in frontend/src/[location]/[file].tsx
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -111,15 +113,16 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T019 [P] [US2] Backend contract test for [endpoint] in backend/tests/contract/[name]_test.go
-- [ ] T020 [P] [US2] Frontend integration test for [user journey] in frontend/tests/integration/[name].test.tsx
+- [ ] T021 [P] [US2] Backend contract test for [endpoint] in backend/tests/contract/[name]_test.go
+- [ ] T022 [P] [US2] Frontend integration test for [user journey] in frontend/tests/integration/[name].test.tsx
 
 ### Implementation for User Story 2
 
-- [ ] T021 [P] [US2] Create backend [Entity] model in backend/src/models/[entity].go
-- [ ] T022 [US2] Implement backend [Service] in backend/src/services/[service].go
-- [ ] T023 [US2] Implement frontend [endpoint/feature] in frontend/src/[location]/[file].tsx
-- [ ] T024 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T023 [P] [US2] Create backend [Entity] model in backend/src/models/[entity].go
+- [ ] T024 [US2] Implement backend [Service] in backend/src/services/[service].go
+- [ ] T025 [US2] Implement frontend [endpoint/feature] in frontend/src/[location]/[file].tsx
+- [ ] T026 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T027 [US2] Verify user-facing copy remains Simplified Chinese across affected flows
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -133,14 +136,15 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T025 [P] [US3] Backend contract test for [endpoint] in backend/tests/contract/[name]_test.go
-- [ ] T026 [P] [US3] Frontend integration test for [user journey] in frontend/tests/integration/[name].test.tsx
+- [ ] T028 [P] [US3] Backend contract test for [endpoint] in backend/tests/contract/[name]_test.go
+- [ ] T029 [P] [US3] Frontend integration test for [user journey] in frontend/tests/integration/[name].test.tsx
 
 ### Implementation for User Story 3
 
-- [ ] T027 [P] [US3] Create backend [Entity] model in backend/src/models/[entity].go
-- [ ] T028 [US3] Implement backend [Service] in backend/src/services/[service].go
-- [ ] T029 [US3] Implement frontend [endpoint/feature] in frontend/src/[location]/[file].tsx
+- [ ] T030 [P] [US3] Create backend [Entity] model in backend/src/models/[entity].go
+- [ ] T031 [US3] Implement backend [Service] in backend/src/services/[service].go
+- [ ] T032 [US3] Implement frontend [endpoint/feature] in frontend/src/[location]/[file].tsx
+- [ ] T033 [US3] Validate Simplified Chinese consistency for all newly introduced UI copy
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -159,6 +163,7 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX Performance optimization across all stories
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
 - [ ] TXXX Security hardening
+- [ ] TXXX Cross-story language QA pass for Simplified Chinese terminology consistency
 - [ ] TXXX Run quickstart.md validation
 
 ---

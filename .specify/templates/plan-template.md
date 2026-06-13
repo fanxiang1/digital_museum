@@ -33,6 +33,8 @@ Direct commits to `main`/`master` are prohibited.
 
 **Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
 
+**User-Facing Language**: Simplified Chinese by default (document any approved exceptions)
+
 **Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
 
 **Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
@@ -46,6 +48,7 @@ Direct commits to `main`/`master` are prohibited.
 - [ ] Architecture split preserved (backend and frontend responsibilities are not mixed)
 - [ ] Backend changes target Go 1.23 compatibility
 - [ ] Frontend changes target React 18+ with TypeScript typing
+- [ ] User-facing website copy defaults to Simplified Chinese (or approved exception is documented)
 - [ ] Required lint/type/test checks are identified for changed modules
 - [ ] Work is scoped to a newly created branch; no direct commits to `main`/`master`
 

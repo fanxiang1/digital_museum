@@ -49,7 +49,10 @@ function formatDate(iso?: string): string {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
   const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+  const hh = String(date.getHours()).padStart(2, "0");
+  const mm = String(date.getMinutes()).padStart(2, "0");
+  const ss = String(date.getSeconds()).padStart(2, "0");
+  return `${y}-${m}-${d} ${hh}:${mm}:${ss}`;
 }
 
 function parsePreviewItems(raw: string): PreviewItem[] | null {
@@ -91,11 +94,11 @@ function setupPersonalStyleDetails(root: HTMLElement) {
   const detailMedia = root.querySelector<HTMLElement>("#personal-style-detail-media");
   const detailText = root.querySelector<HTMLElement>("#personal-style-detail-text");
 
-  const cards = Array.from(root.querySelectorAll<HTMLElement>(".personal-style__card[data-item-id]"));
+  const getCards = () => Array.from(root.querySelectorAll<HTMLElement>(".personal-style__card[data-item-id]"));
   const itemById = new Map(items.map((item) => [item.id, item]));
 
   const setActiveCard = (id: string) => {
-    cards.forEach((card) => {
+    getCards().forEach((card) => {
       card.classList.toggle("personal-style__card--active", card.dataset.itemId === id);
     });
   };
@@ -107,7 +110,7 @@ function setupPersonalStyleDetails(root: HTMLElement) {
     detailType.textContent = materialTypeLabel(item.materialType);
     detailTitle.textContent = item.title;
     detailDesc.textContent = item.description || "该内容暂无摘要说明。";
-    detailTime.textContent = `发布：${formatDate(item.publishedAt)} · 更新：${formatDate(item.updatedAt)}`;
+    detailTime.innerHTML = `发布：${formatDate(item.publishedAt)}<br>更新：${formatDate(item.updatedAt)}`;
 
     const src = resolvePreviewSource(item);
     if (item.materialType === "photo") {
@@ -129,7 +132,7 @@ function setupPersonalStyleDetails(root: HTMLElement) {
     setActiveCard(item.id);
   };
 
-  cards.forEach((card) => {
+  getCards().forEach((card) => {
     card.addEventListener("click", () => {
       const itemId = card.dataset.itemId;
       if (!itemId) {
@@ -154,7 +157,7 @@ function setupPersonalStyleDetails(root: HTMLElement) {
   };
 
   const renderFirstVisible = () => {
-    const firstVisibleCard = cards.find((card) => !card.classList.contains("personal-style__card--hidden"));
+    const firstVisibleCard = getCards().find((card) => !card.classList.contains("personal-style__card--hidden"));
     const id = firstVisibleCard?.dataset.itemId ?? null;
     renderById(id);
   };
@@ -184,6 +187,9 @@ function setupPersonalStyleFilters(root: HTMLElement) {
   const dateFromInput = root.querySelector<HTMLInputElement>("#ps-date-from");
   const dateToInput = root.querySelector<HTMLInputElement>("#ps-date-to");
   const sortSelect = root.querySelector<HTMLSelectElement>("#ps-sort-by");
+  const resetButton = root.querySelector<HTMLButtonElement>("#ps-reset-filters");
+  const resultCount = root.querySelector<HTMLElement>("#ps-result-count");
+  const filterHint = root.querySelector<HTMLElement>("#ps-filter-hint");
 
   const detail = setupPersonalStyleDetails(root);
   const subnav = root.querySelector<HTMLElement>(".personal-style__subnav");
@@ -249,10 +255,20 @@ function setupPersonalStyleFilters(root: HTMLElement) {
       return false;
     }
     const published = item.publishedAt ? item.publishedAt.slice(0, 10) : "";
-    if (from && (!published || published < from)) {
-      return false;
-    }
-    if (to && (!published || published > to)) {
+    const updated = item.updatedAt ? item.updatedAt.slice(0, 10) : "";
+    const inRange = (dateText: string): boolean => {
+      if (!dateText) {
+        return false;
+      }
+      if (from && dateText < from) {
+        return false;
+      }
+      if (to && dateText > to) {
+        return false;
+      }
+      return true;
+    };
+    if ((from || to) && !inRange(published) && !inRange(updated)) {
       return false;
     }
     return true;
@@ -284,14 +300,36 @@ function setupPersonalStyleFilters(root: HTMLElement) {
       item.classList.toggle("personal-style__subnav-item--active", item.dataset.filter === typeFilter);
     });
 
-    cards.forEach((card) => {
+    let visibleCount = 0;
+    const orderedCards = Array.from(cardGrid.querySelectorAll<HTMLElement>(".personal-style__card[data-material-type]"));
+    orderedCards.forEach((card) => {
       const cardType = card.dataset.materialType;
       const item = itemById.get(card.dataset.itemId ?? "");
       const byType = typeFilter === "all" || cardType === typeFilter;
       const bySearch = item ? matchesSearch(item) : false;
       const visible = byType && bySearch;
       card.classList.toggle("personal-style__card--hidden", !visible);
+      const rankNode = card.querySelector<HTMLElement>(".personal-style__card-rank");
+      if (visible) {
+        visibleCount += 1;
+        if (rankNode) {
+          rankNode.textContent = `第 ${visibleCount} 则`;
+        }
+      } else if (rankNode) {
+        rankNode.textContent = "";
+      }
     });
+
+    if (resultCount) {
+      resultCount.textContent = `${visibleCount} 条结果`;
+    }
+    if (filterHint) {
+      const typeLabel =
+        typeFilter === "photo" ? "图像志" : typeFilter === "video" ? "影像馆" : typeFilter === "text" ? "文叙录" : "全部";
+      const keyword = getKeyword();
+      const keywordText = keyword ? `，关键词“${keyword}”` : "";
+      filterHint.textContent = `筛选：${typeLabel}${keywordText}`;
+    }
     detail.renderFirstVisible();
   };
 
@@ -308,6 +346,29 @@ function setupPersonalStyleFilters(root: HTMLElement) {
   dateFromInput?.addEventListener("change", applyFilter);
   dateToInput?.addEventListener("change", applyFilter);
   sortSelect?.addEventListener("change", applyFilter);
+  resetButton?.addEventListener("click", () => {
+    if (keywordInput) {
+      keywordInput.value = "";
+    }
+    if (sortSelect) {
+      sortSelect.value = "published-desc";
+    }
+    if (dateFromInput && dateToInput) {
+      const today = new Date();
+      const sixMonthsAgo = new Date(today);
+      sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+      const y1 = sixMonthsAgo.getFullYear();
+      const m1 = String(sixMonthsAgo.getMonth() + 1).padStart(2, "0");
+      const d1 = String(sixMonthsAgo.getDate()).padStart(2, "0");
+      const y2 = today.getFullYear();
+      const m2 = String(today.getMonth() + 1).padStart(2, "0");
+      const d2 = String(today.getDate()).padStart(2, "0");
+      dateFromInput.value = `${y1}-${m1}-${d1}`;
+      dateToInput.value = `${y2}-${m2}-${d2}`;
+    }
+    typeFilter = "all";
+    applyFilter();
+  });
 
   initializeDefaultDateRange();
   applyFilter();

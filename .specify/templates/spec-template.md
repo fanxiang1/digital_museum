@@ -134,5 +134,6 @@
 
 - **Backend Impact**: [None / Describe impacted backend modules; MUST remain compatible with Go 1.23]
 - **Frontend Impact**: [None / Describe impacted frontend modules; MUST use React 18+ and TypeScript]
+- **Language Strategy**: [Describe how user-facing website copy remains Simplified Chinese by default; document approved exceptions]
 - **Quality Gates**: [List required lint/type/test checks for this feature before merge]
 - **Branch Strategy**: [Feature MUST use a newly created branch; direct commits to `main`/`master` are prohibited]

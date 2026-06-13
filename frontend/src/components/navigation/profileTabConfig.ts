@@ -8,7 +8,7 @@ export type ProfileTabDefinition = {
 };
 
 const DEFAULT_PROFILE_TABS: ProfileTabDefinition[] = [
-  { id: "personal-style", label: "Personal Style", order: 0, enabled: true },
+  { id: "personal-style", label: "拾光", order: 0, enabled: true },
 ];
 
 export function getDefaultProfileTabs(): ProfileTabDefinition[] {
