@@ -1,0 +1,118 @@
+contractVersion: "1.0.0"
+name: "register-login-auth-api-contract"
+description: "Backend contract for channel-verified registration and multi-method login."
+
+base:
+  pathPrefix: "/api/auth"
+  contentType: "application/json"
+
+endpoints:
+  - id: "auth-send-code"
+    method: "POST"
+    path: "/api/auth/code/send"
+    purpose: "Issue verification code for register/login by channel."
+    request:
+      required:
+        - "purpose"          # register | login
+        - "channel"          # email | mobile
+        - "contactValue"
+    response:
+      success:
+        required:
+          - "challengeId"
+          - "expiresInSeconds"      # 300
+          - "resendCooldownSeconds" # 60
+      errors:
+        - code: "RATE_LIMITED"
+        - code: "INVALID_CHANNEL"
+        - code: "INVALID_CONTACT"
+
+  - id: "auth-register"
+    method: "POST"
+    path: "/api/auth/register"
+    purpose: "Create account after registration-channel verification and auto-login."
+    request:
+      required:
+        - "channel"          # email | mobile
+        - "contactValue"
+        - "challengeId"
+        - "verificationCode"
+        - "username"
+        - "password"
+    response:
+      success:
+        required:
+          - "accountId"
+          - "username"
+          - "session"
+          - "redirectTo"     # authenticated home entry
+      errors:
+        - code: "USERNAME_TAKEN"
+        - code: "CONTACT_TAKEN"
+        - code: "CODE_INVALID_OR_EXPIRED"
+        - code: "VALIDATION_FAILED"
+
+  - id: "auth-login-password"
+    method: "POST"
+    path: "/api/auth/login/password"
+    purpose: "Default username + password login."
+    request:
+      required:
+        - "username"
+        - "password"
+    response:
+      success:
+        required:
+          - "accountId"
+          - "session"
+      errors:
+        - code: "INVALID_CREDENTIALS"
+        - code: "PASSWORD_LOCKED_TEMP"
+        - code: "VALIDATION_FAILED"
+
+  - id: "auth-login-code"
+    method: "POST"
+    path: "/api/auth/login/code"
+    purpose: "Email or mobile verification-code login."
+    request:
+      required:
+        - "channel"          # email | mobile
+        - "contactValue"
+        - "challengeId"
+        - "verificationCode"
+    response:
+      success:
+        required:
+          - "accountId"
+          - "session"
+      errors:
+        - code: "ACCOUNT_NOT_FOUND"
+        - code: "CODE_INVALID_OR_EXPIRED"
+        - code: "VALIDATION_FAILED"
+
+  - id: "auth-session-current"
+    method: "GET"
+    path: "/api/auth/session"
+    purpose: "Resolve current authenticated session for frontend bootstrapping."
+    response:
+      success:
+        required:
+          - "authenticated"
+          - "accountId"      # present when authenticated=true
+          - "username"       # present when authenticated=true
+
+behaviorRules:
+  - "Registration requires successful verification for selected channel before account creation."
+  - "Verification code TTL is 5 minutes; resend cooldown is 60 seconds."
+  - "Password login lockout window is 15 minutes after threshold consecutive failures."
+  - "Registration success creates an active session and returns authenticated-home redirect target."
+  - "Default login method on frontend is username + password."
+
+securityAssertions:
+  - id: "sec-001"
+    statement: "Plain text passwords must never be persisted or returned."
+  - id: "sec-002"
+    statement: "Challenge validation must bind purpose + channel + contact identity."
+  - id: "sec-003"
+    statement: "Lockout state must be enforced before password verification when active."
+

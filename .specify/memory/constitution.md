@@ -1,15 +1,11 @@
 <!--
 Sync Impact Report
-- Version change: template placeholder -> 1.0.0
+- Version change: 1.0.0 -> 1.1.0
 - Modified principles:
-  - Template Principle 1 -> I. Architecture Split
-  - Template Principle 2 -> II. Backend Standard (Go 1.23)
-  - Template Principle 3 -> III. Frontend Standard (React 18+ + TypeScript)
-  - Template Principle 4 -> IV. Test and Quality Gates
-  - Template Principle 5 -> V. Simplicity and Traceability
+  - V. Simplicity and Traceability -> V. Simplicity and Traceability
+  - Added VI. Branch-Based Delivery Discipline
 - Added sections:
-  - Technology Baseline
-  - Delivery Workflow
+  - None
 - Removed sections:
   - None
 - Templates requiring updates:
@@ -57,6 +53,14 @@ Unnecessary abstraction and speculative patterns are prohibited unless justified
 writing. Rationale: simplicity lowers maintenance cost and traceability improves
 review and onboarding speed.
 
+### VI. Branch-Based Delivery Discipline
+Direct commits to `main` or `master` are prohibited. Every new requirement, feature,
+or fix MUST start by creating a new branch dedicated to that change scope before any
+code or documentation edits are committed. Integration into protected branches MUST
+occur through reviewed pull requests that pass required checks. Rationale: branch
+isolation reduces integration risk, preserves reviewability, and prevents accidental
+production-impacting changes.
+
 ## Technology Baseline
 
 - Backend runtime MUST be Go 1.23.
@@ -66,6 +70,8 @@ review and onboarding speed.
 
 ## Delivery Workflow
 
+- Work MUST be performed on a freshly created branch per requirement/change request.
+- Direct local commits and direct remote pushes to `main`/`master` are disallowed.
 - Planning artifacts MUST state backend/frontend impact and identify affected contracts.
 - Tasks MUST be grouped so backend and frontend work can be independently validated.
 - Reviews MUST verify compliance with this constitution, not only feature correctness.
@@ -79,7 +85,9 @@ guidance files, and (3) semantic version update under this policy:
 - MINOR: new principle/section or materially expanded requirements.
 - PATCH: clarifications, wording, or non-semantic refinements.
 
-Compliance review is mandatory for each plan and pull request. Non-compliant work
-MUST be corrected before merge or documented with approved exception notes.
+Compliance review is mandatory for each plan and pull request. Reviewers MUST verify
+that work originated from a dedicated feature branch and that protected branches were
+not directly committed. Non-compliant work MUST be corrected before merge or
+documented with approved exception notes.
 
-**Version**: 1.0.0 | **Ratified**: 2026-06-13 | **Last Amended**: 2026-06-13
+**Version**: 1.1.0 | **Ratified**: 2026-06-13 | **Last Amended**: 2026-06-13

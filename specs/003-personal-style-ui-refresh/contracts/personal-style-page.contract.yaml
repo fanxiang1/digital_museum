@@ -1,0 +1,56 @@
+contractVersion: "1.0.0"
+name: "personal-style-page-ui-contract"
+description: "UI behavior contract for personal style page layout, navigation, and empty-state behavior."
+
+route:
+  path: "/personal-style"
+  method: "GET"
+  dataSource:
+    publishedMaterialsEndpoint: "/api/public/showcase?siteId={siteId}"
+    ownerPermissionSignal: "owner token guard"
+
+navigation:
+  sharedTabModel:
+    required: true
+    activeSemantics: "exactly one active tab"
+  variants:
+    desktop:
+      viewportHint: ">= desktop breakpoint"
+      pattern: "left-side navigation rail"
+    smallScreen:
+      viewportHint: "< desktop breakpoint"
+      pattern: "top-entry navigation"
+  requiredTabs:
+    - id: "personal-style"
+      label: "Personal Style"
+      enabled: true
+
+contentStates:
+  - kind: "ready"
+    required:
+      - "material list rendered"
+      - "navigation visible"
+  - kind: "empty"
+    required:
+      - "non-empty explanatory message"
+      - "page shell remains rendered"
+    ownerOnlyAction:
+      actionId: "go-create-personal-style"
+      visibleTo: "owner"
+      hiddenFrom: "visitor"
+  - kind: "error"
+    required:
+      - "graceful fallback message"
+      - "navigation remains visible"
+
+acceptanceAssertions:
+  - id: "ui-001"
+    statement: "No-data page renders navigation + content frame, never blank."
+  - id: "ui-002"
+    statement: "Owner-only create CTA is hidden from visitors."
+  - id: "ui-003"
+    statement: "Desktop and small-screen navigation variants preserve identical tab semantics."
+  - id: "ui-004"
+    statement: "Current active tab is visually distinguishable."
+  - id: "ui-005"
+    statement: "Navigation exposes semantic labels and supports keyboard traversal between enabled tabs."

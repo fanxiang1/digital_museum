@@ -1,0 +1,245 @@
+openapi: 3.0.3
+info:
+  title: Storage Migration Compatibility API
+  version: 0.2.0
+  description: |
+    Contract-focused API surface for Redis + MySQL migration.
+    External endpoint shapes stay backward-compatible; storage behavior changes are internal.
+servers:
+  - url: https://api.example.com
+paths:
+  /api/public/showcase:
+    get:
+      summary: List published showcase materials
+      description: Returns published materials for a site with stable ordering. Response payload stays compatible while storage source may be cache or persistence.
+      parameters:
+        - in: query
+          name: siteId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Published materials
+          headers:
+            X-Data-Source:
+              description: Optional diagnostic header (`cache` or `persistence`)
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ShowcaseMaterialPublic"
+  /api/owner/showcase:
+    post:
+      summary: Create showcase material draft
+      security:
+        - ownerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShowcaseMaterialCreate"
+      responses:
+        "201":
+          description: Draft created and persisted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShowcaseMaterialOwner"
+  /api/owner/showcase/{materialId}:
+    patch:
+      summary: Update showcase material
+      security:
+        - ownerAuth: []
+      parameters:
+        - in: path
+          name: materialId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShowcaseMaterialUpdate"
+      responses:
+        "200":
+          description: Material updated and persistence committed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShowcaseMaterialOwner"
+    delete:
+      summary: Delete showcase material
+      security:
+        - ownerAuth: []
+      parameters:
+        - in: path
+          name: materialId
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Material deleted
+  /api/owner/showcase/{materialId}/publish:
+    post:
+      summary: Publish draft material
+      security:
+        - ownerAuth: []
+      parameters:
+        - in: path
+          name: materialId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Material published
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShowcaseMaterialOwner"
+  /api/owner/showcase/{materialId}/unpublish:
+    post:
+      summary: Move published material back to draft
+      security:
+        - ownerAuth: []
+      parameters:
+        - in: path
+          name: materialId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Material unpublished
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShowcaseMaterialOwner"
+  /api/owner/media/upload:
+    post:
+      summary: Upload photo or video asset
+      security:
+        - ownerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, kind]
+              properties:
+                kind:
+                  type: string
+                  enum: [photo, video]
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "201":
+          description: Asset uploaded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MediaAsset"
+        "400":
+          description: Invalid upload
+components:
+  securitySchemes:
+    ownerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    ShowcaseMaterialCreate:
+      type: object
+      required: [materialType, title]
+      properties:
+        materialType:
+          type: string
+          enum: [photo, video, text]
+        title:
+          type: string
+        description:
+          type: string
+        textBody:
+          type: string
+        mediaAssetId:
+          type: string
+    ShowcaseMaterialUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        textBody:
+          type: string
+        displayOrder:
+          type: integer
+    ShowcaseMaterialOwner:
+      type: object
+      properties:
+        id:
+          type: string
+        materialType:
+          type: string
+          enum: [photo, video, text]
+        status:
+          type: string
+          enum: [draft, published]
+        title:
+          type: string
+        description:
+          type: string
+        displayOrder:
+          type: integer
+        mediaAssetId:
+          type: string
+        textBody:
+          type: string
+    ShowcaseMaterialPublic:
+      type: object
+      properties:
+        id:
+          type: string
+        materialType:
+          type: string
+          enum: [photo, video, text]
+        title:
+          type: string
+        description:
+          type: string
+        displayOrder:
+          type: integer
+        previewUrl:
+          type: string
+        textBody:
+          type: string
+    MediaAsset:
+      type: object
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+          enum: [photo, video]
+        fileName:
+          type: string
+        sizeBytes:
+          type: integer
+        durationSeconds:
+          type: integer
+        uploadStatus:
+          type: string
+          enum: [pending, ready, failed]

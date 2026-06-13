@@ -51,9 +51,10 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create a new feature branch for this requirement (never commit directly to `main`/`master`)
+- [ ] T002 Create project structure per implementation plan
+- [ ] T003 Initialize [language] project with [framework] dependencies
+- [ ] T004 [P] Configure linting and formatting tools
 
 ---
 
@@ -65,12 +66,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T005 Setup database schema and migrations framework
+- [ ] T006 [P] Implement authentication/authorization framework
+- [ ] T007 [P] Setup API routing and middleware structure
+- [ ] T008 Create base models/entities that all stories depend on
+- [ ] T009 Configure error handling and logging infrastructure
+- [ ] T010 Setup environment configuration management
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -86,17 +87,17 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Backend contract test for [endpoint] in backend/tests/contract/[name]_test.go
-- [ ] T011 [P] [US1] Frontend integration test for [user journey] in frontend/tests/integration/[name].test.tsx
+- [ ] T011 [P] [US1] Backend contract test for [endpoint] in backend/tests/contract/[name]_test.go
+- [ ] T012 [P] [US1] Frontend integration test for [user journey] in frontend/tests/integration/[name].test.tsx
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create backend [Entity1] model in backend/src/models/[entity1].go
-- [ ] T013 [P] [US1] Create frontend [Entity2] model/type in frontend/src/types/[entity2].ts
-- [ ] T014 [US1] Implement backend [Service] in backend/src/services/[service].go (depends on T012)
-- [ ] T015 [US1] Implement frontend [endpoint/feature] in frontend/src/[location]/[file].tsx
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T013 [P] [US1] Create backend [Entity1] model in backend/src/models/[entity1].go
+- [ ] T014 [P] [US1] Create frontend [Entity2] model/type in frontend/src/types/[entity2].ts
+- [ ] T015 [US1] Implement backend [Service] in backend/src/services/[service].go (depends on T013)
+- [ ] T016 [US1] Implement frontend [endpoint/feature] in frontend/src/[location]/[file].tsx
+- [ ] T017 [US1] Add validation and error handling
+- [ ] T018 [US1] Add logging for user story 1 operations
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -110,15 +111,15 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Backend contract test for [endpoint] in backend/tests/contract/[name]_test.go
-- [ ] T019 [P] [US2] Frontend integration test for [user journey] in frontend/tests/integration/[name].test.tsx
+- [ ] T019 [P] [US2] Backend contract test for [endpoint] in backend/tests/contract/[name]_test.go
+- [ ] T020 [P] [US2] Frontend integration test for [user journey] in frontend/tests/integration/[name].test.tsx
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create backend [Entity] model in backend/src/models/[entity].go
-- [ ] T021 [US2] Implement backend [Service] in backend/src/services/[service].go
-- [ ] T022 [US2] Implement frontend [endpoint/feature] in frontend/src/[location]/[file].tsx
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T021 [P] [US2] Create backend [Entity] model in backend/src/models/[entity].go
+- [ ] T022 [US2] Implement backend [Service] in backend/src/services/[service].go
+- [ ] T023 [US2] Implement frontend [endpoint/feature] in frontend/src/[location]/[file].tsx
+- [ ] T024 [US2] Integrate with User Story 1 components (if needed)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -132,14 +133,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T024 [P] [US3] Backend contract test for [endpoint] in backend/tests/contract/[name]_test.go
-- [ ] T025 [P] [US3] Frontend integration test for [user journey] in frontend/tests/integration/[name].test.tsx
+- [ ] T025 [P] [US3] Backend contract test for [endpoint] in backend/tests/contract/[name]_test.go
+- [ ] T026 [P] [US3] Frontend integration test for [user journey] in frontend/tests/integration/[name].test.tsx
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create backend [Entity] model in backend/src/models/[entity].go
-- [ ] T027 [US3] Implement backend [Service] in backend/src/services/[service].go
-- [ ] T028 [US3] Implement frontend [endpoint/feature] in frontend/src/[location]/[file].tsx
+- [ ] T027 [P] [US3] Create backend [Entity] model in backend/src/models/[entity].go
+- [ ] T028 [US3] Implement backend [Service] in backend/src/services/[service].go
+- [ ] T029 [US3] Implement frontend [endpoint/feature] in frontend/src/[location]/[file].tsx
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -249,6 +250,6 @@ With multiple developers:
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
 - Verify tests fail before implementing
-- Commit after each task or logical group
+- Commit after each task or logical group on the feature branch (never directly on `main`/`master`)
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence

@@ -4,6 +4,9 @@
 
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
+**Branch Rule**: Create a new branch for this requirement before implementation.
+Direct commits to `main`/`master` are prohibited.
+
 **Note**: This template is filled in by the `/speckit-plan` command. See `.specify/templates/plan-template.md` for the execution workflow.
 
 ## Summary
@@ -44,6 +47,7 @@
 - [ ] Backend changes target Go 1.23 compatibility
 - [ ] Frontend changes target React 18+ with TypeScript typing
 - [ ] Required lint/type/test checks are identified for changed modules
+- [ ] Work is scoped to a newly created branch; no direct commits to `main`/`master`
 
 ## Project Structure
 
