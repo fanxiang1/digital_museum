@@ -1,0 +1,85 @@
+<!--
+Sync Impact Report
+- Version change: template placeholder -> 1.0.0
+- Modified principles:
+  - Template Principle 1 -> I. Architecture Split
+  - Template Principle 2 -> II. Backend Standard (Go 1.23)
+  - Template Principle 3 -> III. Frontend Standard (React 18+ + TypeScript)
+  - Template Principle 4 -> IV. Test and Quality Gates
+  - Template Principle 5 -> V. Simplicity and Traceability
+- Added sections:
+  - Technology Baseline
+  - Delivery Workflow
+- Removed sections:
+  - None
+- Templates requiring updates:
+  - ✅ updated `.specify/templates/plan-template.md`
+  - ✅ updated `.specify/templates/spec-template.md`
+  - ✅ updated `.specify/templates/tasks-template.md`
+  - ✅ no command templates found under `.specify/templates/commands/`
+- Deferred TODOs:
+  - None
+-->
+# Digital Museum Constitution
+
+## Core Principles
+
+### I. Architecture Split
+All feature work MUST preserve the web split architecture: backend and frontend are
+independent deployable parts with clear API contracts. Backend business logic MUST
+stay in backend modules, and frontend presentation/state logic MUST stay in frontend
+modules. Rationale: this separation keeps ownership clear and prevents cross-layer
+coupling that slows delivery.
+
+### II. Backend Standard (Go 1.23)
+All backend services, jobs, and shared backend libraries MUST use Go 1.23.
+New backend code MUST compile and test under Go 1.23, and dependency choices MUST
+remain compatible with that version baseline. Rationale: one backend runtime version
+reduces build drift and production inconsistencies.
+
+### III. Frontend Standard (React 18+ + TypeScript)
+All frontend UI work MUST use React 18 or newer and TypeScript. New UI components,
+state modules, and frontend utilities MUST be typed and follow React functional
+component patterns by default. Rationale: typed React code improves maintainability,
+refactor safety, and team-wide consistency.
+
+### IV. Test and Quality Gates
+Every delivered change MUST include automated validation proportional to risk.
+Backend changes MUST include Go tests for affected logic; frontend changes MUST include
+TypeScript checks and applicable UI/unit tests. Pull requests MUST pass linting,
+type checking, and test gates before merge. Rationale: predictable quality gates keep
+defect rates low while allowing fast iteration.
+
+### V. Simplicity and Traceability
+Implementations MUST prefer the simplest design that satisfies explicit requirements,
+and each non-trivial decision MUST be traceable to a requirement, issue, or spec.
+Unnecessary abstraction and speculative patterns are prohibited unless justified in
+writing. Rationale: simplicity lowers maintenance cost and traceability improves
+review and onboarding speed.
+
+## Technology Baseline
+
+- Backend runtime MUST be Go 1.23.
+- Frontend stack MUST be React 18+ with TypeScript.
+- Any proposal to add a second backend or frontend framework requires a constitution
+  amendment and migration plan before implementation.
+
+## Delivery Workflow
+
+- Planning artifacts MUST state backend/frontend impact and identify affected contracts.
+- Tasks MUST be grouped so backend and frontend work can be independently validated.
+- Reviews MUST verify compliance with this constitution, not only feature correctness.
+
+## Governance
+
+This constitution overrides conflicting local conventions for this repository.
+Amendments require: (1) explicit change rationale, (2) impact review of templates and
+guidance files, and (3) semantic version update under this policy:
+- MAJOR: breaking governance or principle removals/redefinitions.
+- MINOR: new principle/section or materially expanded requirements.
+- PATCH: clarifications, wording, or non-semantic refinements.
+
+Compliance review is mandatory for each plan and pull request. Non-compliant work
+MUST be corrected before merge or documented with approved exception notes.
+
+**Version**: 1.0.0 | **Ratified**: 2026-06-13 | **Last Amended**: 2026-06-13
